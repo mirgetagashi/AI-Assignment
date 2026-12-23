@@ -160,7 +160,7 @@ Depth 4; MiniMax and Alpha-Beta give the same move, score and PV.
 | **Evaluation score** | +9.61 (White is winning) | −1.08 (Black is about a pawn better) |
 | **Principal variation** | 1. Qxd5 f5 2. f4 Kh7 | 1... Qxd4 2. Kh3 Qd7+ 3. Qf5 |
 | **Nodes**, MiniMax / Alpha-Beta | 109,986 / 450 | 289,748 / 3,268 |
-| **Time**, MiniMax / Alpha-Beta | 4,022.1 ms / 13.1 ms | 10,807.5 ms / 111.3 ms |
+| **Time**, MiniMax / Alpha-Beta | 4,031.0 ms / 13.2 ms | 10,871.6 ms / 112.0 ms |
 
 **White:** Qxd5 wins the unprotected queen. Every other move loses White's own queen or leaves White clearly worse.
 
@@ -193,14 +193,14 @@ Real results of `python3 minimax_chess.py` (Python 3.10). The number of nodes in
 
 | Search Depth | Algorithm | Nodes Explored | Execution Time (ms) | Best Move | Score | Nodes saved |
 |:---:|:---|---:|---:|:---:|---:|---:|
-| **1** | MiniMax | 9 | 0.4 | Qxd5 | +9.53 | |
+| **1** | MiniMax | 9 | 0.3 | Qxd5 | +9.53 | |
 | **1** | Alpha-Beta | 9 | 0.3 | Qxd5 | +9.53 | 0.0% |
-| **2** | MiniMax | 214 | 8.0 | Qxd5 | +9.55 | |
+| **2** | MiniMax | 214 | 7.9 | Qxd5 | +9.55 | |
 | **2** | Alpha-Beta | 25 | 0.9 | Qxd5 | +9.55 | 88.3% |
-| **3** | MiniMax | 4,547 | 165.3 | Qxd5 | +9.68 | |
+| **3** | MiniMax | 4,547 | 165.2 | Qxd5 | +9.68 | |
 | **3** | Alpha-Beta | 140 | 4.8 | Qxd5 | +9.68 | 96.9% |
-| **4** | MiniMax | 109,986 | 4,022.1 | Qxd5 | +9.61 | |
-| **4** | Alpha-Beta | 450 | 13.1 | Qxd5 | +9.61 | **99.6%** |
+| **4** | MiniMax | 109,986 | 4,031.0 | Qxd5 | +9.61 | |
+| **4** | Alpha-Beta | 450 | 13.2 | Qxd5 | +9.61 | **99.6%** |
 
 ### Black to move
 
@@ -210,10 +210,10 @@ Real results of `python3 minimax_chess.py` (Python 3.10). The number of nodes in
 | **1** | Alpha-Beta | 29 | 1.1 | Qxf3+ | −9.66 | 0.0% |
 | **2** | MiniMax | 508 | 19.0 | Qxd4 | +0.03 | |
 | **2** | Alpha-Beta | 88 | 3.0 | Qxd4 | +0.03 | 82.7% |
-| **3** | MiniMax | 12,720 | 472.3 | Qxd4 | −2.45 | |
-| **3** | Alpha-Beta | 677 | 24.1 | Qxd4 | −2.45 | 94.7% |
-| **4** | MiniMax | 289,748 | 10,807.5 | Qxd4 | −1.08 | |
-| **4** | Alpha-Beta | 3,268 | 111.3 | Qxd4 | −1.08 | **98.9%** |
+| **3** | MiniMax | 12,720 | 473.6 | Qxd4 | −2.45 | |
+| **3** | Alpha-Beta | 677 | 24.5 | Qxd4 | −2.45 | 94.7% |
+| **4** | MiniMax | 289,748 | 10,871.6 | Qxd4 | −1.08 | |
+| **4** | Alpha-Beta | 3,268 | 112.0 | Qxd4 | −1.08 | **98.9%** |
 
 ### Principal variations (identical for both algorithms)
 
@@ -254,7 +254,7 @@ Black to move
 
 1. **Same result.** Score, best move and PV are equal in every row. Alpha-Beta only skips what cannot matter.
 2. **Depth 1 saves nothing.** Every move of the root must be looked at once, so there is nothing to cut.
-3. **The saving grows with depth.** At depth 4 Alpha-Beta visits 99.6% (White) and 98.9% (Black) fewer nodes and is about 306 and 97 times faster.
+3. **The saving grows with depth.** At depth 4 Alpha-Beta visits 99.6% (White) and 98.9% (Black) fewer nodes and is about 305 and 97 times faster.
 4. **Effect of depth.** From depth 3 to 4 the MiniMax tree grows 24.2 times (White) and 22.8 times (Black). Alpha-Beta grows only 3.2 and 4.8 times.
 5. **White saves more than Black.** For White the best move, Qxd5, is a capture, is examined first and is far better than the rest, so the other moves are refuted at once. For Black the first capture examined is Qxf3+, which is not the best move, and the scores are closer together.
 
